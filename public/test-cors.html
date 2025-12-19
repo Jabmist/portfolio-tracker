@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CORS Test</title>
+</head>
+<body>
+    <h1>CORS Extension Test</h1>
+    <button onclick="testCORS()">Test Anthropic API Connection</button>
+    <pre id="output"></pre>
+
+    <script>
+        async function testCORS() {
+            const output = document.getElementById('output');
+            output.textContent = 'Testing CORS...\n';
+
+            try {
+                // Simple OPTIONS preflight test
+                const response = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'OPTIONS',
+                });
+
+                output.textContent += `✓ OPTIONS request succeeded\n`;
+                output.textContent += `Status: ${response.status}\n`;
+                output.textContent += `Headers:\n`;
+                for (const [key, value] of response.headers.entries()) {
+                    output.textContent += `  ${key}: ${value}\n`;
+                }
+            } catch (error) {
+                output.textContent += `✗ CORS test failed\n`;
+                output.textContent += `Error: ${error.message}\n`;
+                output.textContent += `Error type: ${error.name}\n`;
+                output.textContent += `\nThis means CORS Everywhere is NOT working or not enabled for this site.\n`;
+            }
+        }
+    </script>
+</body>
+</html>
